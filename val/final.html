@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinamicas super pros</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #edf6ff;
+    background: linear-gradient(135deg, #071a33, #123b63, #071a33);
+    min-height: 100vh;
+    padding: 35px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #b9ddff;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #c5d9ee;
+    font-size: 14px;
+}
+
+.section {
+    background: rgba(220, 238, 255, 0.09);
+    border: 1px solid rgba(210, 232, 255, 0.2);
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+h2 {
+    color: #c6e4ff;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #c0d5e9;
+}
+
+.counter {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.time-box {
+    background: rgba(4, 20, 42, .55);
+    padding: 17px 5px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 23px;
+    color: #c3e3ff;
+}
+
+.time-box span {
+    font-size: 10px;
+    color: #b9cde0;
+}
+
+.date {
+    text-align: center;
+    font-size: 12px;
+    color: #c3d9ed;
+    margin-top: 18px;
+}
+
+.songs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.song {
+    background: rgba(4, 20, 42, .5);
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid rgba(200,230,255,.12);
+}
+
+.song-icon {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.song h3 {
+    font-size: 14px;
+    margin: 0 0 3px;
+    color: #e2f1ff;
+}
+
+.song p {
+    font-size: 11px;
+    color: #b9cde0;
+    margin: 0 0 12px;
+}
+
+audio {
+    width: 100%;
+    height: 35px;
+}
+
+.question {
+    background: rgba(4, 20, 42, .5);
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.question h3 {
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.option {
+    display: block;
+    background: rgba(190, 220, 255, .09);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 8px 0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: rgba(190, 220, 255, .2);
+}
+
+button {
+    border: none;
+    padding: 12px 23px;
+    border-radius: 20px;
+    background: #a9d6ff;
+    color: #09213b;
+    font-family: 'Poppins';
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #d1eaff;
+}
+
+#resultado {
+    color: #c9e5ff;
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.letter-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 25px;
+    background: #a9d6ff;
+    color: #09213b;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.letter-button:hover {
+    background: #d1eaff;
+    transform: translateY(-2px);
+}
+
+.back {
+    display: block;
+    text-align: center;
+    color: #c9e5ff;
+    text-decoration: none;
+    margin: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 550px) {
+    .counter {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .songs {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 43px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>Un año super pro</h1>
+    <p>Y todavía quedan muchísimos momentos por vivir...sjsjjs</p>
+</header>
+
+<!-- CONTADOR -->
+<section class="section">
+    <h2>♡ Nuestro tiempito juntos ;3</h2>
+    <p class="subtitle">Desde el 8 de diciembre de 2025.</p>
+
+    <div class="counter">
+        <div class="time-box">
+            <strong id="years"></strong>
+            <span>AÑOS</span>
+        </div>
+        <div class="time-box">
+            <strong id="days">0</strong>
+            <span>DÍAS</span>
+        </div>
+        <div class="time-box">
+            <strong id="hours">0</strong>
+            <span>HORAS</span>
+        </div>
+        <div class="time-box">
+            <strong id="minutes">0</strong>
+            <span>MINUTOS</span>
+        </div>
+        <div class="time-box">
+            <strong id="seconds">0</strong>
+            <span>SEGUNDOS</span>
+        </div>
+    </div>
+
+    <p class="date">Todo comenzó el 8 de diciembre de 2025 ♡</p>
+</section>
+
+<!-- PLAYLIST -->
+<section class="section">
+    <h2>♪ Canciones q me recuerdan de ti</h2>
+    <p class="subtitle">Six 👀 canciones</p>
+
+    <div class="songs" id="playlist"></div>
+</section>
+
+<!-- MINI JUEGO -->
+<section class="section">
+    <h2>♡ Cuanto sabes......</h2>
+    <p class="subtitle">A ver si te sabes estas preguntitas ;3</p>
+
+    <div id="quiz"></div>
+
+    <button onclick="revisarQuiz()">Comprobar respuestas ♡</button>
+    <p id="resultado"></p>
+</section>
+
+<!-- CARTA DE GOOGLE DOCS -->
+<section class="section" style="text-align:center;">
+    <h2>Una cosita más... ♡</h2>
+
+    <p class="subtitle">
+        Kielo q leas algo ;D
+    </p>
+
+    <a
+        href="https://sites.google.com/view/paramigordo/p%C3%A1gina-principal"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="letter-button">
+        Abrir mi cartita ♡
+    </a>
+</section>
+
+<a class="back" href="recuerdos.html">
+    ← Volver a nuestra cartita
+</a>
+
+</div>
+
+<script>
+// CONTADOR
+function actualizarContador() {
+    const inicio = new Date(2025, 11, 8, 0, 0, 0);
+    const ahora = new Date();
+
+    let anios = ahora.getFullYear() - inicio.getFullYear();
+    let aniversario = new Date(inicio);
+    aniversario.setFullYear(inicio.getFullYear() + anios);
+
+    if (ahora < aniversario) {
+        anios--;
+        aniversario = new Date(inicio);
+        aniversario.setFullYear(inicio.getFullYear() + anios);
+    }
+
+    let restante = Math.max(0, ahora - aniversario);
+
+    const dias = Math.floor(restante / 86400000);
+    restante %= 86400000;
+
+    const horas = Math.floor(restante / 3600000);
+    restante %= 3600000;
+
+    const minutos = Math.floor(restante / 60000);
+    const segundos = Math.floor((restante % 60000) / 1000);
+
+    document.getElementById("years").textContent = anios;
+    document.getElementById("days").textContent = dias;
+    document.getElementById("hours").textContent = horas;
+    document.getElementById("minutes").textContent = minutos;
+    document.getElementById("seconds").textContent = segundos;
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+
+
+// PLAYLIST
+const canciones = [
+    { titulo: "Canción 1", artista: "CUCO", archivo: "musica/cancion1.mp3" },
+    { titulo: "Canción 2", artista: "xi", archivo: "musica/cancion2.mp3" },
+    { titulo: "Canción 3", artista: "Milo J", archivo: "musica/cancion3.mp3" },
+    { titulo: "Canción 4", artista: "Mon Laferte", archivo: "musica/cancion4.mp3" },
+    { titulo: "Canción 5", artista: "008RACCA", archivo: "musica/cancion5.mp3" },
+    { titulo: "Canción 6", artista: "Wave to heart", archivo: "musica/cancion6.mp3" }
+];
+
+const playlist = document.getElementById("playlist");
+
+canciones.forEach(cancion => {
+    playlist.innerHTML += `
+        <div class="song">
+            <div class="song-icon">♫</div>
+            <h3>${cancion.titulo}</h3>
+            <p>${cancion.artista}</p>
+            <audio controls preload="none">
+                <source src="${cancion.archivo}" type="audio/mpeg">
+                Tu navegador no puede reproducir este audio.
+            </audio>
+        </div>
+    `;
+});
+
+// Solo una canción a la vez.
+document.querySelectorAll("audio").forEach(audio => {
+    audio.addEventListener("play", () => {
+        document.querySelectorAll("audio").forEach(otra => {
+            if (otra !== audio) otra.pause();
+        });
+    });
+});
+
+
+// MINI JUEGO
+const preguntas = [
+    {
+        pregunta: "¿Cuándo nos conocimos?",
+        opciones: ["16 de abril", "67 de diciembre", "16 de marzo"],
+        correcta: 0
+    },
+    {
+        pregunta: "¿Cuándo fue nuestro primer beso?",
+        opciones: [
+            "17 de diciembre de 2025",
+            "16 de diciembre de 2025",
+            "18 de diciembre de 2025"
+        ],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Cuál es mi comida favorita?",
+        opciones: ["67", "Tallarines rojos", "tallarines verdes"],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Desde qué día estamos juntos?",
+        opciones: [
+            "16 de abril de 2025",
+            "7 de diciembre de 2025",
+            "8 de diciembre de 2025",
+        ],
+        correcta: 2
+    },
+    {
+        pregunta: "¿Qué me gusta hacer contigo?",
+        opciones: [
+            "Jugar y hablar contigo",
+            "dormir",
+            "pensar",
+        ],
+        correcta: 0
+    }
+];
+
+const quiz = document.getElementById("quiz");
+
+preguntas.forEach((p, i) => {
+    let html = `
+        <div class="question">
+            <h3>${i + 1}. ${p.pregunta}</h3>
+    `;
+
+    p.opciones.forEach((opcion, j) => {
+        html += `
+            <label class="option">
+                <input type="radio" name="pregunta${i}" value="${j}">
+                ${opcion}
+            </label>
+        `;
+    });
+
+    html += `</div>`;
+    quiz.innerHTML += html;
+});
+
+function revisarQuiz() {
+    let puntos = 0;
+    let respondidas = 0;
+
+    preguntas.forEach((p, i) => {
+        const seleccion = document.querySelector(
+            `input[name="pregunta${i}"]:checked`
+        );
+
+        if (seleccion) {
+            respondidas++;
+
+            if (Number(seleccion.value) === p.correcta) {
+                puntos++;
+            }
+        }
+    });
+
+    const resultado = document.getElementById("resultado");
+
+    if (respondidas < preguntas.length) {
+        resultado.textContent = "Te faltan algunas preguntitas ;3";
+    } else if (puntos === 5) {
+        resultado.textContent = "5 de 5 muy bien amor ;3 ♡";
+    } else {
+        resultado.textContent =
+            `Obtuviste ${puntos} de 5. 67  ♡`;
+    }
+}
+</script>
+
+</body>
+</html>

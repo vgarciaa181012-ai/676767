@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>:3</title>
+
+    <!-- TIPOGRAFIAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* CONFIGURACION GENERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #102A43;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+
+        /* CONTENEDOR PRINCIPAL */
+
+        .contenedor {
+            width: 100%;
+            padding: 30px 20px;
+
+            animation: aparecer 1.5s ease;
+        }
+
+
+        /* SUBTITULO */
+
+        .subtitulo {
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: #BBDFFF;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* DISTRIBUCION DE LA PORTADA */
+
+        .portada {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 35px;
+        }
+
+
+        /* TEXTO CENTRAL */
+
+        .centro {
+            max-width: 450px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .aniversario {
+            font-family: 'Great Vibes', cursive;
+
+            font-size: 65px;
+            color: #C5E4FF;
+
+            margin-bottom: 20px;
+        }
+
+        .mensaje {
+            font-size: 14px;
+            color: #D6E9FF;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* FOTOGRAFIAS LATERALES */
+
+        .decoracion {
+            width: 165px;
+            height: 210px;
+
+            object-fit: cover;
+
+            border: 3px solid #C5E4FF;
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px #0b244b;
+
+            transition: 0.4s;
+        }
+
+        .decoracion:hover {
+            transform: rotate(5deg) scale(1.08);
+        }
+
+        .izquierda {
+            transform: rotate(-5deg);
+        }
+
+        .derecha {
+            transform: rotate(5deg);
+        }
+
+
+        /* BOTON */
+
+        .boton {
+            display: inline-block;
+
+            background: #D9EBFF;
+            color: #173D75;
+
+            padding: 13px 30px;
+
+            border-radius: 30px;
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: white;
+            transform: scale(1.08);
+
+            box-shadow: 0 0 20px #C5E4FF;
+        }
+
+
+        /* ANIMACION DE ENTRADA */
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* ADAPTACION PARA CELULARES */
+
+        @media (max-width: 650px) {
+
+            .portada {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .decoracion {
+                width: 125px;
+                height: 155px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .aniversario {
+                font-size: 50px;
+            }
+
+            .subtitulo {
+                margin-bottom: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="contenedor">
+
+        <p class="subtitulo">
+            El primer añito ;3
+        </p>
+
+
+        <div class="portada">
+
+
+            <!-- IMAGEN IZQUIERDA -->
+
+            <img src="https://i.pinimg.com/736x/01/a2/a4/01a2a4dd7e9634c6d5f85355d2aab85b.jpg" class="decoracion izquierda" alt=":3">
+
+
+            <!-- TEXTO CENTRAL -->
+
+            <div class="centro">
+
+                <h1>
+                    ola Bv
+                </h1>
+
+                <p class="aniversario">
+                    Feliz día amor :p! ♡
+                </p>
+
+                <p class="mensaje">
+                    Tengo un regalito ;3...
+                </p>
+
+                <a href="recuerdos.html" class="boton">
+                    Empezar o no ;v
+                </a>
+
+            </div>
+
+
+            <!-- IMAGEN DERECHA -->
+
+	    <img src="https://i.pinimg.com/736x/19/6d/f2/196df29dd7ea466bd7c92715c7ec4eb7.jpg" class="decoracion derecha" alt=":0">
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

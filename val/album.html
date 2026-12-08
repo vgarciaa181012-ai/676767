@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recuerditoz♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #081b33, #163e63, #28577d);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding: 35px 15px;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    color: #d5e8f7;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.album {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.polaroid {
+    background: #f8f4eb;
+    padding: 12px 12px 20px;
+    border-radius: 3px;
+    color: #29445d;
+    box-shadow: 0 8px 25px #0005;
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.polaroid:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0 12px 30px #0007;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #d5e1eb;
+}
+
+.polaroid p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+    margin: 12px 0 0;
+}
+
+.mensaje {
+    display: none;
+    background: #e6f0f8;
+    color: #173b5c;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 30px auto;
+    max-width: 450px;
+    animation: aparecer .4s ease;
+}
+
+.mensaje.mostrar {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button {
+    background: #dceaf5;
+    color: #153a5a;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 25px;
+    transition: .3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+@media (max-width: 550px) {
+    .album {
+        gap: 17px;
+    }
+
+    .polaroid img {
+        height: 150px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>:p♡</h1>
+
+<p class="subtitulo">
+    fotos sencillita ;3
+    pero recuerdos bonitos :D
+</p>
+
+<div class="album">
+
+    <div class="polaroid" onclick="mostrarMensaje(0)">
+        <img src="img/foto1.jpg" alt="Nuestro recuerdo 1">
+        <p><3</p>
+    </div>
+
+    <div class="polaroid" onclick="mostrarMensaje(1)">
+        <img src="img/foto2.jpg" alt="recuerdo 2">
+        <p>Una sonricita BONITA BONITA</p>
+    </div>
+
+    <div class="polaroid" onclick="mostrarMensaje(2)">
+        <img src="img/foto3.jpg" alt="recuerdo 3">
+        <p>#pros</p>
+    </div>
+
+    <div class="polaroid" onclick="mostrarMensaje(3)">
+        <img src="img/foto4.jpg" alt="recuerdo 67">
+        <p>raw</p>
+    </div>
+
+</div>
+
+<div class="mensaje" id="mensaje">
+    Aquí aparecerá un mensajito ♡
+</div>
+
+<button onclick="location.href='final.html'">
+    seguir ♡
+</button>
+
+<script>
+const mensajes = [
+    "Este momento siempre sera muy especial para mi :3♡",
+    "Fotito pro.",
+    "Gracias por haber estado ahi ;3",
+    "Y todavia nos faltan más fotos <3 ♡"
+];
+
+function mostrarMensaje(numero) {
+    const caja = document.getElementById("mensaje");
+    caja.textContent = mensajes[numero];
+    caja.classList.remove("mostrar");
+
+    void caja.offsetWidth;
+
+    caja.classList.add("mostrar");
+}
+</script>
+
+</body>
+</html>

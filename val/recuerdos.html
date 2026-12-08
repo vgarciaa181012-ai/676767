@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartita :p ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #102A43, #173D75, #2455A4);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+    animation: aparecer 1.2s ease;
+}
+
+.subtitulo {
+    color: #BBD7F5;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 65px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.carta {
+    background: #F3F0E9;
+    color: #35465B;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: left;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.destinatario {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #71839A;
+}
+
+.carta h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #243B59;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+#texto {
+    font-size: 15px;
+    line-height: 2;
+    min-height: 170px;
+    white-space: pre-wrap;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 17px;
+    background: #35465B;
+    animation: parpadear 0.7s infinite;
+}
+
+.firma {
+    font-family: 'Great Vibes', cursive;
+    font-size: 29px;
+    text-align: right;
+    color: #52647A;
+    margin-top: 25px;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.firma.visible {
+    opacity: 1;
+}
+
+.musica {
+    background: #1A4169;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.musica h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.musica p {
+    font-size: 12px;
+    color: #C6D9F2;
+    margin-bottom: 15px;
+}
+
+audio {
+    width: 100%;
+    height: 40px;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 25px;
+    background: #D6EAF8;
+    color: #173D75;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.volver {
+    display: block;
+    margin-top: 22px;
+    color: #C6D9F2;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes parpadear {
+    50% { opacity: 0; }
+}
+
+@media (max-width: 550px) {
+    .carta { padding: 25px; }
+    h1 { font-size: 52px; }
+    .carta h2 { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <p class="subtitulo">Nuestro primer añito :3 ♡</p>
+
+    <h1>Una carta super pro 7w7</h1>
+
+    <div class="carta">
+
+        <p class="destinatario">Para un down</p>
+
+        <h2>Hola amor :3</h2>
+
+        <p id="texto"></p><span class="cursor" id="cursor"></span>
+
+        <p class="firma" id="firma">
+            Con mucho amorcito ,pa ti -w- ♡
+        </p>
+
+    </div>
+
+    <div class="musica">
+    <p>♫ :3 ♡</p>
+
+    <audio controls>
+        <source src="musica/cancion.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir este audio.
+    </audio>
+    </div>
+
+    <a href="uwu.html" class="boton">
+        ← Volver :p
+    </a>
+
+    <a href="album.html" class="boton">
+        Continuar :3 ♡ →
+    </a>
+
+</div>
+
+<script>
+const mensaje = `No se como deberia empezar esto ;v ,es q son muchas cosas las que te quiero decir.
+Gracias por cada momento que estuviste para mi, compartir muchos mementos especiales conmigo ,cada recuerdo que tengo junto
+a ti me pone muy nerviosa,hasta las mas simples,espero que este aniversario sea el primero de muchos ;D,eres muy especial
+para mi,a veces pienso mucho lo que hago,pq me da miedo hacerte daño,quisiera pedirte perdón por todos los errores que he 
+cometido durante la realción,me alegra que pudimos haberlos resueltos y seguir juntos,valoro muchisimo tenerte a mi lado,
+a veces me pregunto como puedo estar con una persona maravillosa como tú,ya pasó un año desde que todo esto comenzo, y ha sido el mejor año 
+de mi vida,entre tantas personas me encanto coincidir contigo,te amo tanto enserio,me encanta tu forma de ser,esa parte segura de ti,
+tu forma de expresarte,la facilidad q tienes para demotrar,amo todo de ti, y nunca me cansare de decirtelo.`;
+
+const elemento = document.getElementById("texto");
+const cursor = document.getElementById("cursor");
+const firma = document.getElementById("firma");
+
+let i = 0;
+
+function escribir() {
+    if (i < mensaje.length) {
+        elemento.textContent += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir, 32);
+    } else {
+        cursor.style.display = "none";
+        firma.classList.add("visible");
+    }
+}
+
+window.addEventListener("load", () => {
+    setTimeout(escribir, 700);
+});
+</script>
+
+</body>
+</html>
